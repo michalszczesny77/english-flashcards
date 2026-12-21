@@ -1,0 +1,21 @@
+# Dependencies and build output
+node_modules
+dist/
+
+# Local environment files
+.env
+.env.*
+!.env.example
+
+# Local study data and backups
+fiszki.json
+kopie/
+.dane-lokalne/
+
+# Test artifacts
+test-results/
+playwright-report/
+
+# OS and logs
+.DS_Store
+*.log

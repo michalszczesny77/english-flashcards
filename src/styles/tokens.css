@@ -1,0 +1,137 @@
+/* Tokeny wizualne. Skala typografii i trackingu przepisana z tabel Apple HIG
+   (Dynamic Type dla iOS + tabela trackingu SF Pro), promienie wedlug zasady
+   koncentrycznosci: promien wewnetrzny = promien zewnetrzny - padding. */
+
+:root {
+  color-scheme: light;
+
+  /* krok typografii: rozmiar / interlinia / tracking */
+  --t-large: 34px;
+  --lh-large: 41px;
+  --tr-large: 0.011em;
+
+  --t-title1: 28px;
+  --lh-title1: 34px;
+  --tr-title1: 0.012em;
+
+  --t-title2: 22px;
+  --lh-title2: 28px;
+  --tr-title2: -0.012em;
+
+  --t-title3: 20px;
+  --lh-title3: 25px;
+  --tr-title3: -0.022em;
+
+  --t-body: 17px;
+  --lh-body: 22px;
+  --tr-body: -0.026em;
+
+  --t-callout: 16px;
+  --lh-callout: 21px;
+  --tr-callout: -0.019em;
+
+  --t-sub: 15px;
+  --lh-sub: 20px;
+  --tr-sub: -0.016em;
+
+  --t-foot: 13px;
+  --lh-foot: 18px;
+  --tr-foot: -0.006em;
+
+  --t-cap: 12px;
+  --lh-cap: 16px;
+  --tr-cap: 0em;
+
+  --t-cap2: 11px;
+  --lh-cap2: 13px;
+  --tr-cap2: 0.005em;
+
+  /* siatka odstepow, krok 4 px */
+  --s1: 4px;
+  --s2: 8px;
+  --s3: 12px;
+  --s4: 16px;
+  --s5: 20px;
+  --s6: 24px;
+  --s8: 32px;
+  --s10: 40px;
+
+  /* promienie */
+  --r-xs: 8px;
+  --r-sm: 10px;
+  --r-md: 12px;
+  --r-lg: 18px;
+  --r-xl: 22px;
+  --r-2xl: 28px;
+  --r-pill: 999px;
+
+  /* kontrolki: minimalny cel dotykowy 44 x 44 px */
+  --h-control: 44px;
+  --h-field: 48px;
+
+  /* ruch: krotki, naturalny, bez odbijania */
+  --ease: cubic-bezier(0.32, 0.72, 0, 1);
+  --d-fast: 120ms;
+  --d-mid: 200ms;
+  --d-slow: 280ms;
+
+  --font-ui:
+    -apple-system, BlinkMacSystemFont, 'SF Pro Text', 'Segoe UI', Roboto, Helvetica, Arial,
+    sans-serif;
+
+  --glyph-cards: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Crect x='7' y='8' width='13' height='11.5' rx='2.5'/%3E%3Cpath d='M16.5 4.5h-9A3 3 0 0 0 4.5 7.5v8'/%3E%3C/svg%3E");
+  --glyph-warn: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M12 7.5v6'/%3E%3Cpath d='M12 16.6v.1'/%3E%3C/svg%3E");
+  --glyph-check: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Ccircle cx='12' cy='12' r='9'/%3E%3Cpath d='M8 12.4l2.7 2.6L16 9.5'/%3E%3C/svg%3E");
+}
+
+/* jasny motyw */
+:root {
+  --bg: #f1f1f5;
+  --surface: #ffffff;
+  --surface-2: #fafafd;
+  --glass: rgba(255, 255, 255, 0.72);
+  --sheen: linear-gradient(176deg, rgba(255, 255, 255, 0) 0%, rgba(32, 34, 68, 0.035) 100%);
+
+  --fill-1: rgba(60, 60, 67, 0.14);
+  --fill-2: rgba(60, 60, 67, 0.09);
+  --fill-3: rgba(60, 60, 67, 0.05);
+
+  --label: #1b1b1f;
+  --label-2: #58585f;
+  --label-3: #6e6e78;
+
+  --hairline: rgba(15, 17, 40, 0.09);
+  --separator: rgba(60, 60, 67, 0.16);
+
+  --accent: #4a47c7;
+  --accent-ink: #3b38a8;
+  --accent-fill: #4a47c7;
+  --accent-fill-hover: #403dba;
+  --accent-on: #ffffff;
+  --accent-wash: rgba(74, 71, 199, 0.1);
+
+  --ok: #1f7a35;
+  --ok-wash: rgba(31, 122, 53, 0.11);
+  --bad: #d70015;
+  --bad-wash: rgba(215, 0, 21, 0.09);
+  --warn: #8a5a00;
+  --warn-wash: rgba(138, 90, 0, 0.1);
+  --warn-line: rgba(138, 90, 0, 0.22);
+  --star: #9a6a00;
+  --star-wash: rgba(154, 106, 0, 0.12);
+
+  --shadow-1: 0 1px 2px rgba(16, 18, 40, 0.06), 0 1px 1px rgba(16, 18, 40, 0.04);
+  --shadow-2: 0 1px 2px rgba(16, 18, 40, 0.05), 0 10px 24px -8px rgba(16, 18, 40, 0.14);
+  --shadow-3: 0 2px 4px rgba(16, 18, 40, 0.06), 0 22px 44px -14px rgba(16, 18, 40, 0.22);
+}
+
+/* zwiekszony kontrast: mocniejsze krawedzie i ciemniejsze etykiety drugiego planu */
+@media (prefers-contrast: more) {
+  :root {
+    --label-2: #3a3a40;
+    --label-3: #4a4a52;
+    --hairline: rgba(15, 17, 40, 0.3);
+    --separator: rgba(60, 60, 67, 0.4);
+    --fill-3: rgba(60, 60, 67, 0.1);
+  }
+}

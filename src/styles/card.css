@@ -1,0 +1,307 @@
+/* Fiszka: serce aplikacji. Ma czytac sie jak fizyczna karteczka lezaca na
+   wierzchu talii, a odwracanie ma byc krotkie. */
+
+.review {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+  outline: none;
+}
+
+.review:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 6px;
+  border-radius: var(--r-2xl);
+}
+
+.review-card-area {
+  position: relative;
+  display: flex;
+  justify-content: center;
+  margin-bottom: var(--s5);
+}
+
+/* dwie karteczki wystajace spod wierzchniej sugeruja grubosc talii */
+.review-card-area::before,
+.review-card-area::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  height: 100%;
+  transform: translateX(-50%);
+  border-radius: var(--r-2xl);
+  background: var(--surface-2);
+  border: 1px solid var(--separator);
+  box-shadow: var(--shadow-1);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.review-card-area::before {
+  width: calc(100% - 20px);
+  bottom: -9px;
+}
+
+.review-card-area::after {
+  width: calc(100% - 42px);
+  bottom: -18px;
+}
+
+.card {
+  position: relative;
+  z-index: 1;
+  width: 100%;
+  min-height: 16rem;
+  padding: var(--s8) var(--s6);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s5);
+  text-align: center;
+  background: var(--sheen), var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-2xl);
+  box-shadow: var(--shadow-3);
+  cursor: pointer;
+  overflow: hidden;
+  touch-action: pan-y;
+  user-select: none;
+  -webkit-user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  transition:
+    transform 90ms var(--ease),
+    box-shadow var(--d-mid) var(--ease),
+    border-color var(--d-mid) var(--ease);
+}
+
+.card:hover {
+  border-color: var(--separator);
+}
+
+.card:active {
+  box-shadow: var(--shadow-2);
+}
+
+.card:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+}
+
+/* odwrocona karta jest minimalnie wyzej i dostaje akcentowana krawedz */
+.card-flipped {
+  border-color: var(--accent-wash);
+  box-shadow: var(--shadow-3), 0 0 0 1px var(--accent-wash);
+}
+
+.card-front {
+  font-size: clamp(28px, 7vw, 40px);
+  line-height: 1.12;
+  letter-spacing: 0.011em;
+  font-weight: 600;
+  color: var(--label);
+  text-wrap: balance;
+  word-break: break-word;
+}
+
+.card-back {
+  width: 100%;
+  padding-top: var(--s5);
+  border-top: 1px solid var(--separator);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: var(--s2);
+  /* dolna polowa karty rozklada sie w dol, jak zagiety rog papieru */
+  transform-origin: center top;
+  animation: answer-in 240ms var(--ease) both;
+}
+
+@keyframes answer-in {
+  from {
+    opacity: 0;
+    transform: perspective(700px) rotateX(-18deg) translateY(-6px);
+  }
+  to {
+    opacity: 1;
+    transform: perspective(700px) rotateX(0) translateY(0);
+  }
+}
+
+/* dluga tresc bez spacji (sklejony link, 300-znakowe zdanie) nie moze wyjechac
+   poza krawedz karty: karta ma overflow hidden, wiec taki tekst po prostu znika */
+.card-back p {
+  overflow-wrap: anywhere;
+}
+
+.card-pl {
+  font-size: clamp(20px, 5.4vw, 26px);
+  line-height: 1.22;
+  letter-spacing: var(--tr-title2);
+  font-weight: 500;
+  color: var(--accent);
+  text-wrap: balance;
+}
+
+.card-literal {
+  font-size: var(--t-sub);
+  line-height: var(--lh-sub);
+  letter-spacing: var(--tr-sub);
+  color: var(--label-2);
+}
+
+/* zdanie z kontekstem uzycia jest dluzsze niz reszta tylu karty, wiec dostaje
+   wezsza miare, zeby czytalo sie jak zdanie, a nie jak kolejna etykieta */
+.card-note {
+  max-width: 34ch;
+  font-size: var(--t-foot);
+  line-height: var(--lh-foot);
+  letter-spacing: var(--tr-foot);
+  color: var(--label-2);
+  text-wrap: pretty;
+}
+
+.card-tags {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s2);
+  margin-top: var(--s1);
+}
+
+.card-pos,
+.card-kind {
+  font-size: var(--t-cap2);
+  line-height: 1;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  font-weight: 590;
+  padding: 6px 10px;
+  border-radius: var(--r-pill);
+  color: var(--label-3);
+  background: var(--fill-3);
+  border: 1px solid var(--hairline);
+}
+
+.card-pos {
+  color: var(--accent);
+  background: var(--accent-wash);
+  border-color: transparent;
+}
+
+/* --- sterowanie przegladaniem --- */
+
+.review-controls {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--s2);
+}
+
+[data-testid='btn-flip'] {
+  background: var(--surface);
+  border-color: var(--hairline);
+  box-shadow: var(--shadow-1);
+  font-weight: 590;
+  padding: 0 26px;
+}
+
+[data-testid='btn-flip']:hover:not(:disabled) {
+  background: var(--surface-2);
+}
+
+.review-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: var(--s2);
+}
+
+.card-counter {
+  display: inline-flex;
+  align-items: center;
+  padding: 0 14px;
+  min-height: 32px;
+  border-radius: var(--r-pill);
+  background: var(--fill-3);
+  color: var(--label-2);
+  font-size: var(--t-foot);
+  letter-spacing: var(--tr-foot);
+  font-variant-numeric: tabular-nums;
+}
+
+[data-testid='btn-star'] {
+  background: transparent;
+  color: var(--label-3);
+  font-size: var(--t-foot);
+  padding: 0 14px;
+}
+
+[data-testid='btn-star']::before {
+  content: '\2606';
+  font-size: 15px;
+  line-height: 1;
+}
+
+[data-testid='btn-star']:hover:not(:disabled) {
+  background: var(--fill-3);
+  color: var(--label-2);
+}
+
+[data-testid='btn-star'][aria-pressed='true'] {
+  color: var(--star);
+  background: var(--star-wash);
+}
+
+[data-testid='btn-star'][aria-pressed='true']::before {
+  content: '\2605';
+}
+
+[data-testid='btn-delete'] {
+  background: transparent;
+  color: var(--label-3);
+  font-size: var(--t-foot);
+  padding: 0 14px;
+}
+
+[data-testid='btn-delete']:hover:not(:disabled) {
+  background: var(--bad-wash);
+  color: var(--bad);
+}
+
+/* --- stany puste --- */
+
+.review-empty {
+  align-items: center;
+  justify-content: center;
+  min-height: 15rem;
+  padding: var(--s8) var(--s5);
+  background: var(--fill-3);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-2xl);
+}
+
+.empty-state {
+  max-width: 24rem;
+  text-align: center;
+  font-size: var(--t-sub);
+  line-height: var(--lh-sub);
+  letter-spacing: var(--tr-sub);
+  color: var(--label-3);
+  text-wrap: balance;
+}
+
+[data-testid='empty-state']::before,
+[data-testid='study-empty']::before {
+  content: '';
+  display: block;
+  width: 44px;
+  height: 44px;
+  margin: 0 auto var(--s3);
+  background-color: currentColor;
+  opacity: 0.55;
+  -webkit-mask: var(--glyph-cards) center / contain no-repeat;
+  mask: var(--glyph-cards) center / contain no-repeat;
+}

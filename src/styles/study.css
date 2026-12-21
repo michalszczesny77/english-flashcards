@@ -1,0 +1,272 @@
+/* Tryb nauki. Sekcja nie ma wlasnego panelu, zeby karta zachowala swoj
+   promien i swoj cien, a nie konkurowala z ramka wokol. */
+
+.study {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s4);
+}
+
+/* --- pasek postepu --- */
+
+.study-head {
+  position: relative;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s2);
+  padding-bottom: 16px;
+}
+
+.study-progress {
+  font-size: var(--t-foot);
+  line-height: var(--lh-foot);
+  letter-spacing: var(--tr-foot);
+  font-weight: 590;
+  color: var(--label);
+  font-variant-numeric: tabular-nums;
+}
+
+/* tor i wypelnienie rysuja sie jako warstwy pseudoelementow przyczepione do
+   .study-head, wiec pasek jest pelnej szerokosci, mimo ze sam licznik jest
+   waski; wartosc idzie z wlasciwosci --progress ustawianej w komponencie */
+.study-progress::before,
+.study-progress::after {
+  content: '';
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  height: 4px;
+  border-radius: var(--r-pill);
+}
+
+.study-progress::before {
+  width: 100%;
+  background: var(--fill-2);
+}
+
+.study-progress::after {
+  width: calc(var(--progress, 0) * 100%);
+  background: var(--accent);
+  transition: width var(--d-slow) var(--ease);
+}
+
+.study-left,
+.study-round {
+  font-size: var(--t-cap);
+  line-height: var(--lh-cap);
+  letter-spacing: var(--tr-cap);
+  color: var(--label-3);
+  font-variant-numeric: tabular-nums;
+}
+
+.study-round {
+  text-align: center;
+  text-transform: lowercase;
+}
+
+/* --- karta w nauce --- */
+
+.study-card {
+  min-height: 15rem;
+  cursor: pointer;
+}
+
+.study-hard {
+  position: absolute;
+  top: 14px;
+  right: 14px;
+  font-size: var(--t-cap2);
+  line-height: 1;
+  letter-spacing: 0.07em;
+  text-transform: uppercase;
+  font-weight: 590;
+  padding: 6px 10px;
+  border-radius: var(--r-pill);
+  color: var(--bad);
+  background: var(--bad-wash);
+}
+
+.study-hint {
+  min-height: var(--lh-foot);
+  text-align: center;
+  font-size: var(--t-foot);
+  line-height: var(--lh-foot);
+  letter-spacing: var(--tr-foot);
+  color: var(--label-3);
+}
+
+/* --- odpowiedzi --- */
+
+.study-answers {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: var(--s3);
+}
+
+.study-answers button {
+  min-height: 56px;
+  font-size: var(--t-callout);
+  letter-spacing: var(--tr-callout);
+  font-weight: 590;
+  border-radius: var(--r-lg);
+}
+
+.study-answers button::before {
+  font-size: 15px;
+  line-height: 1;
+}
+
+[data-testid='btn-dont-know'] {
+  color: var(--bad);
+  background: var(--bad-wash);
+}
+
+[data-testid='btn-dont-know']::before {
+  content: '\2715';
+}
+
+[data-testid='btn-dont-know']:hover:not(:disabled) {
+  background: var(--bad-wash);
+  border-color: var(--bad);
+}
+
+[data-testid='btn-know'] {
+  color: var(--ok);
+  background: var(--ok-wash);
+}
+
+[data-testid='btn-know']::before {
+  content: '\2713';
+}
+
+[data-testid='btn-know']:hover:not(:disabled) {
+  background: var(--ok-wash);
+  border-color: var(--ok);
+}
+
+.study-keys {
+  text-align: center;
+  font-size: var(--t-cap);
+  line-height: var(--lh-cap);
+  letter-spacing: var(--tr-cap);
+  color: var(--label-3);
+}
+
+.study-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: var(--s2);
+}
+
+[data-testid='btn-study-exit'] {
+  background: transparent;
+  color: var(--label-3);
+  font-size: var(--t-foot);
+}
+
+[data-testid='btn-study-exit']:hover:not(:disabled) {
+  background: var(--fill-3);
+  color: var(--label);
+}
+
+/* --- podsumowanie rundy i ekran konca --- */
+
+.study-recap,
+.study-done {
+  display: flex;
+  flex-direction: column;
+  gap: var(--s2);
+  padding: var(--s6) var(--s5);
+  background: var(--sheen), var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-2xl);
+  box-shadow: var(--shadow-2);
+  animation: panel-in var(--d-slow) var(--ease) both;
+}
+
+.study-recap h2,
+.study-done h2 {
+  font-size: var(--t-title3);
+  line-height: var(--lh-title3);
+  letter-spacing: var(--tr-title3);
+  font-weight: 650;
+  margin-bottom: var(--s1);
+}
+
+.study-recap p,
+.study-done p {
+  font-size: var(--t-sub);
+  line-height: var(--lh-sub);
+  letter-spacing: var(--tr-sub);
+  color: var(--label-2);
+  font-variant-numeric: tabular-nums;
+}
+
+.study-done h2::before {
+  content: '';
+  display: block;
+  width: 36px;
+  height: 36px;
+  margin-bottom: var(--s3);
+  background-color: var(--ok);
+  -webkit-mask: var(--glyph-check) center / contain no-repeat;
+  mask: var(--glyph-check) center / contain no-repeat;
+}
+
+.study-list {
+  list-style: none;
+  padding: 0;
+  margin-top: var(--s3);
+  background: var(--fill-3);
+  border-radius: var(--r-xs);
+  max-height: 15rem;
+  overflow-y: auto;
+  -webkit-overflow-scrolling: touch;
+}
+
+.study-list li {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: var(--s4);
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--separator);
+}
+
+.study-list li:last-child {
+  border-bottom: 0;
+}
+
+.study-list-en {
+  font-size: var(--t-sub);
+  letter-spacing: var(--tr-sub);
+  font-weight: 500;
+  color: var(--label);
+}
+
+.study-list-status {
+  flex: 0 0 auto;
+  text-align: right;
+  font-size: var(--t-cap);
+  letter-spacing: var(--tr-cap);
+  color: var(--label-3);
+}
+
+.study .study-actions {
+  margin-top: var(--s2);
+}
+
+[data-testid='study-empty'] {
+  max-width: none;
+  padding: var(--s8) var(--s6);
+  background: var(--fill-3);
+  border: 1px solid var(--hairline);
+  border-radius: var(--r-2xl);
+}
+
+.study > [data-testid='study-empty'] + [data-testid='btn-study-exit'] {
+  align-self: center;
+}

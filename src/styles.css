@@ -1,0 +1,110 @@
+@import './styles/tokens.css';
+@import './styles/base.css';
+@import './styles/layout.css';
+@import './styles/card.css';
+@import './styles/study.css';
+
+/* --- waski ekran --- */
+
+@media (max-width: 36rem) {
+  .app {
+    padding: max(var(--s5), env(safe-area-inset-top)) max(var(--s4), env(safe-area-inset-left))
+      calc(var(--s8) + env(safe-area-inset-bottom)) max(var(--s4), env(safe-area-inset-right));
+    gap: var(--s5);
+  }
+
+  .app-header h1 {
+    font-size: var(--t-title1);
+    line-height: var(--lh-title1);
+    letter-spacing: var(--tr-title1);
+    gap: var(--s2);
+  }
+
+  .app-header h1::before {
+    width: 26px;
+    height: 26px;
+  }
+
+  .add-bar {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .add-bar-button {
+    width: 100%;
+  }
+
+  .manual-input,
+  .manual-select {
+    flex: 1 1 100%;
+  }
+
+  .manual-save {
+    margin-left: 0;
+    flex: 1 1 auto;
+  }
+
+  .card {
+    min-height: 14rem;
+    padding: var(--s6) var(--s5);
+    gap: var(--s4);
+  }
+
+  .study-card {
+    min-height: 13rem;
+  }
+
+  .review-controls button,
+  .review-meta button {
+    flex: 1 1 auto;
+  }
+
+  [data-testid='btn-study'] {
+    flex: 1 1 auto;
+  }
+
+  .deck-rename-input {
+    width: 100%;
+    flex: 1 1 8rem;
+  }
+
+  .study-recap,
+  .study-done {
+    padding: var(--s5) var(--s4);
+  }
+}
+
+/* --- mniej ruchu: skracamy wszystko do niezauwazalnego minimum --- */
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+
+  button:active:not(:disabled) {
+    transform: none;
+  }
+
+  .card-back {
+    animation: none;
+  }
+
+  .status-pending::before {
+    animation: none;
+    opacity: 0.9;
+  }
+}
+
+/* --- mniej przezroczystosci: szklo zamieniamy na pelna powierzchnie --- */
+
+@media (prefers-reduced-transparency: reduce) {
+  .add-bar {
+    background: var(--surface);
+    -webkit-backdrop-filter: none;
+    backdrop-filter: none;
+  }
+}
